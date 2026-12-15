@@ -47,7 +47,7 @@ def map_deterministic_mitre(raw_logs: str, triage_notes: str = "") -> List[str]:
         add_id("T1059")
 
     # Ingress tool transfer via curl or wget (especially into /tmp)
-    if "curl " in haystack or "wget " in haystack or "/tmp/" in haystack:
+    if "curl " in haystack or "wget " in haystack or "http://" in haystack or "https://" in haystack:
         add_id("T1105")
 
     # Local account creation (e.g., useradd)
